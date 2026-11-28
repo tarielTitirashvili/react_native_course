@@ -1,16 +1,16 @@
-import { Trash } from 'lucide-react-native'
 import React from 'react'
+import { Trash } from 'lucide-react-native'
 import { StyleSheet, Text, Pressable, View } from 'react-native'
 
 const GoalItem = (props) => {
-  const { title, handleDelete, identifier } = props
+  const { item, handleDelete } = props
   return (
     <View style={styles.goalItemContainer}>
       <Text style={styles.textStyles}>
-        Tariel's Goal is {title}!
+        Tariel's Goal is {item.title}!
       </Text>
       <Pressable>
-        <Trash width={18} stroke={'gray'} onPress={()=> handleDelete(identifier)} />
+        <Trash width={18} stroke={'gray'} onPress={()=> handleDelete(item.key)} />
       </Pressable>
     </View>
   )

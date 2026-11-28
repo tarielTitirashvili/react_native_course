@@ -38,8 +38,7 @@ export default function App() {
           renderItem={(itemData) => {
             return (
               <GoalItem
-                identifier={itemData.item.key}
-                title={itemData.item.title}
+                item={itemData.item}
                 handleDelete={handleDeleteGoalItem}
               />
             )
