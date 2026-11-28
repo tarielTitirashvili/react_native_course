@@ -1,40 +1,68 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Button, TextInput } from 'react-native';
+import { useState } from 'react'
+import { StyleSheet, View, FlatList } from 'react-native'
+import GoalItem from './components/goalItem'
+import GoalInput from './components/goalInput'
 
 export default function App() {
+  const [goals, setGoals] = useState([
+    {
+      title: 'React Native',
+      key: 'React Native',
+      completed: false,
+    },
+    {
+      title: "SQL DB's in details",
+      key: "SQL DB's in details",
+      completed: false,
+    },
+  ])
+
+  const handlePressAddGoal = (goal) => {
+    setGoals((prev) => [
+      ...prev,
+      { title: goal, key: Math.random(), completed: false },
+    ])
+  }
+
+  const handleDeleteGoalItem = (key) => {
+    setGoals(goals.filter((goal) => goal.key !== key))
+  }
+
   return (
     <View style={styles.appContainer}>
-      <View style={styles.textWrapperStyles}>
-        <TextInput style={styles.inputStyles} placeholder='enter goal' />
-        <Button title='Add Goal' />
-      </View>
-      <View>
-        <Text style={styles.textStyles}>Hello Tariel!</Text>
+      <GoalInput handlePressAddGoal={handlePressAddGoal} />
+      <View style={styles.goalsContainer}>
+        <FlatList
+          // ! flatList has virtualization under the hood ScrollView is for non virtualized
+          data={goals}
+          renderItem={(itemData) => {
+            return (
+              <GoalItem
+                identifier={itemData.item.key}
+                title={itemData.item.title}
+                handleDelete={handleDeleteGoalItem}
+              />
+            )
+          }}
+          style={{ width: '100%' }}
+          alwaysBounceVertical
+        />
       </View>
     </View>
-  );
+  )
 }
 
 const styles = StyleSheet.create({
-  appContainer:{
+  appContainer: {
     paddingTop: 80,
-    paddingHorizontal: 20
+    paddingHorizontal: 16,
+    alignItems: 'flex-end',
+    flex: 1,
   },
-  textWrapperStyles:{
-    flexDirection: 'row',
-    gap: 4
+  goalsContainer: {
+    flex: 8,
+    flexDirection: 'column',
+    width: '100%',
+    alignItems: 'flex-start',
   },
-  inputStyles:{
-    borderWidth: 2,
-    borderColor: 'lightblue',
-    borderRadius: 12,
-    padding: 8,
-    width: '75%'
-  },
-  textStyles: {
-    padding: 6,
-    margin: 15, 
-    borderWidth: 2, 
-    borderColor: 'lightblue', 
-  }
-});
+})
