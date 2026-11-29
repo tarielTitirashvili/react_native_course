@@ -38,10 +38,11 @@ export default GoalItem
 const styles = StyleSheet.create({
   goalItemContainer: {
     borderRadius: 12,
-    margin: 15,
+    margin: 12,
     borderWidth: 2,
     borderColor: 'lightblue',
     backgroundColor: 'yellow',
+    paddingVertical: 4
   },
   goalItem: {
     flexDirection: 'row',

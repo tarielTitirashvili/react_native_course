@@ -1,9 +1,18 @@
 import { useState } from 'react'
-import { StyleSheet, View, FlatList } from 'react-native'
+import {
+  StyleSheet,
+  View,
+  FlatList,
+  Button,
+  Pressable,
+  Text,
+} from 'react-native'
 import GoalItem from './components/goalItem'
 import GoalInput from './components/goalInput'
+import { Plus } from 'lucide-react-native'
 
 export default function App() {
+  const [modalAddGoalIsOpen, setModalAddGoalIsOpen] = useState(false)
   const [goals, setGoals] = useState([
     {
       title: 'React Native',
@@ -24,12 +33,31 @@ export default function App() {
     ])
   }
 
-  const handleDeleteGoalItem = (key) => setGoals(goals.filter((goal) => goal.key !== key))
-  const handleComplete = (key) => setGoals(goals.map(goal=> goal.key === key ? {...goal, completed: !goal.completed} : goal))
+  const handleDeleteGoalItem = (key) =>
+    setGoals(goals.filter((goal) => goal.key !== key))
+  const handleComplete = (key) =>
+    setGoals(
+      goals.map((goal) =>
+        goal.key === key ? { ...goal, completed: !goal.completed } : goal,
+      ),
+    )
+
+  const handlePressAddGoalModal = () => setModalAddGoalIsOpen((prev) => !prev)
 
   return (
     <View style={styles.appContainer}>
-      <GoalInput handlePressAddGoal={handlePressAddGoal} />
+      <Pressable
+        style={styles.addButtonStyles}
+        onPress={handlePressAddGoalModal}
+      >
+        <Plus />
+        <Text>Add Goal</Text>
+      </Pressable>
+      <GoalInput
+        visible={modalAddGoalIsOpen}
+        handlePressAddGoal={handlePressAddGoal}
+        handleClose={handlePressAddGoalModal}
+      />
       <View style={styles.goalsContainer}>
         <FlatList
           // ! flatList has virtualization under the hood ScrollView is for non virtualized
@@ -63,5 +91,10 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     width: '100%',
     alignItems: 'flex-start',
+  },
+  addButtonStyles: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
 })
