@@ -8,7 +8,7 @@ export default function App() {
     {
       title: 'React Native',
       key: 'React Native',
-      completed: false,
+      completed: true,
     },
     {
       title: "SQL DB's in details",
@@ -24,9 +24,8 @@ export default function App() {
     ])
   }
 
-  const handleDeleteGoalItem = (key) => {
-    setGoals(goals.filter((goal) => goal.key !== key))
-  }
+  const handleDeleteGoalItem = (key) => setGoals(goals.filter((goal) => goal.key !== key))
+  const handleComplete = (key) => setGoals(goals.map(goal=> goal.key === key ? {...goal, completed: !goal.completed} : goal))
 
   return (
     <View style={styles.appContainer}>
@@ -40,6 +39,7 @@ export default function App() {
               <GoalItem
                 item={itemData.item}
                 handleDelete={handleDeleteGoalItem}
+                handleComplete={handleComplete}
               />
             )
           }}
