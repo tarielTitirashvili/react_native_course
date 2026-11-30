@@ -4,7 +4,15 @@ const PrimaryButton = (props) => {
   const { children, handlePress } = props
   return (
     <View style={styles.buttonOuterContainerStyles}>
-      <Pressable onPress={handlePress} style={styles.buttonInnerContainerStyles} android_ripple={{ color: '#640233' }}>
+      <Pressable
+        onPress={handlePress}
+        style={({ pressed }) =>
+          pressed
+            ? { ...styles.buttonInnerContainerStyles, ...styles.pressed }
+            : styles.buttonInnerContainerStyles
+        }
+        android_ripple={{ color: '#bb0f65' }}
+      >
         <Text style={styles.buttonTextStyles}>{children}</Text>
       </Pressable>
     </View>
@@ -18,15 +26,20 @@ const styles = StyleSheet.create({
     backgroundColor: '#72063c',
     borderRadius: 28,
     elevation: 2,
-    overflow: 'hidden'
+    overflow: 'hidden',
   },
-  buttonInnerContainerStyles:{
+  buttonInnerContainerStyles: {
     paddingVertical: 16,
     paddingHorizontal: 8,
-    borderRadius: 28
+    borderRadius: 28,
   },
   buttonTextStyles: {
     color: '#FFF',
     textAlign: 'center',
+  },
+  pressed: {
+    //! for ios but will run on android too
+    opacity: 0.5,
+    // backgroundColor: '#bb0f65'
   },
 })
