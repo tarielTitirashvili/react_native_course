@@ -1,3 +1,4 @@
+import { Goal } from 'lucide-react-native'
 import React, { useState } from 'react'
 import {
   StyleSheet,
@@ -22,24 +23,29 @@ const GoalInput = (props) => {
 
   return (
     <Modal visible={visible} animationType="slide">
-      <View style={styles.textWrapperStyles}>
-        <TextInput
-          style={styles.inputStyles}
-          placeholder="enter goal"
-          onChangeText={handleTextInput}
-          value={goal}
-        />
-      </View>
-      <View style={styles.buttonsContainer}>
-        <Pressable style={styles.buttonStyles} onPress={addGoalHandler}>
-          <Text style={styles.buttonTextStyles}>Add Goal</Text>
-        </Pressable>
-        <Pressable
-          style={{ ...styles.buttonStyles, ...styles.backButtonStyles }}
-          onPress={handleClose}
-        >
-          <Text style={styles.buttonTextStyles}>Cancel</Text>
-        </Pressable>
+      <View style={styles.addGoalContainer}>
+        <View style={styles.goalIconContainer}>
+          <Goal width={36} height={36} />
+        </View>
+        <View style={styles.textWrapperStyles}>
+          <TextInput
+            style={styles.inputStyles}
+            placeholder="enter goal"
+            onChangeText={handleTextInput}
+            value={goal}
+          />
+        </View>
+        <View style={styles.buttonsContainer}>
+          <Pressable style={styles.buttonStyles} onPress={addGoalHandler}>
+            <Text style={styles.buttonTextStyles}>Add Goal</Text>
+          </Pressable>
+          <Pressable
+            style={{ ...styles.buttonStyles, ...styles.backButtonStyles }}
+            onPress={handleClose}
+          >
+            <Text style={styles.buttonTextStyles}>Cancel</Text>
+          </Pressable>
+        </View>
       </View>
     </Modal>
   )
@@ -48,8 +54,14 @@ const GoalInput = (props) => {
 export default GoalInput
 
 const styles = StyleSheet.create({
-  textWrapperStyles: {
+  addGoalContainer: {
     paddingTop: 90,
+  },
+  goalIconContainer:{
+    padding: 12,
+    alignItems: 'center',
+  },
+  textWrapperStyles: {
     paddingHorizontal: 20,
     flexDirection: 'row',
     alignItems: 'center',
@@ -68,13 +80,13 @@ const styles = StyleSheet.create({
   buttonsContainer: {
     gap: 8,
     alignItems: 'center',
-    paddingTop: 12
+    paddingTop: 12,
   },
   buttonStyles: {
     backgroundColor: 'lightgreen',
     width: '80%',
     borderRadius: 12,
-    padding: 12
+    padding: 12,
   },
   backButtonStyles: {
     backgroundColor: 'blue',
@@ -82,6 +94,6 @@ const styles = StyleSheet.create({
   buttonTextStyles: {
     color: '#FFF',
     textAlign: 'center',
-    fontWeight: '600'
+    fontWeight: '600',
   },
 })
