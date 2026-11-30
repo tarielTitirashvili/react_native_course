@@ -1,8 +1,43 @@
-import { StyleSheet, TextInput, View } from 'react-native'
+import { Alert, StyleSheet, TextInput, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
+import { useState } from 'react'
 
 const StartGameScreen = () => {
+  const [enteredNumber, setEnteredNumber] = useState('')
+
+  const handleChangeText = (text) => {
+    setEnteredNumber(text)
+  }
+
+  const handleResetInput = () => {
+    handleChangeText('')
+  }
+
+  const showAlert = () =>
+    Alert.alert(
+      'Invalid number!',
+      'Enter number Between 0 to 99',
+      [
+        {
+          text: 'Okay',
+          onPress: () => handleResetInput(''),
+          style: 'destructive',
+        },
+      ],
+    )
+
+  const handlePressConfirm = () => {
+    const enteredNumberNum = parseInt(enteredNumber)
+
+    if (isNaN(enteredNumberNum) || enteredNumberNum < 0 || enteredNumberNum > 99) {
+      showAlert()
+      return
+    }
+    console.log('valid number!')
+  }
+
+
   return (
     <View style={styles.inputContainer}>
       <View style={styles.inputContainerStyles}>
@@ -11,14 +46,19 @@ const StartGameScreen = () => {
           style={styles.textInputStyles}
           keyboardType="numeric"
           maxLength={2}
+          value={enteredNumber}
+          onChangeText={handleChangeText}
+          autoCorrect={false}
         />
       </View>
       <View style={styles.buttonsContainer}>
         <View style={styles.buttonContainer}>
-          <PrimaryButton>Reset</PrimaryButton>
+          <PrimaryButton handlePress={handleResetInput}>Reset</PrimaryButton>
         </View>
         <View style={styles.buttonContainer}>
-          <PrimaryButton>Confirm</PrimaryButton>
+          <PrimaryButton handlePress={handlePressConfirm}>
+            Confirm
+          </PrimaryButton>
         </View>
       </View>
     </View>
@@ -58,7 +98,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
   },
-  buttonContainer:{
-    width: '50%'
+  buttonContainer: {
+    width: '50%',
   },
 })
