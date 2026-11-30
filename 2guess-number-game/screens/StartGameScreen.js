@@ -1,17 +1,25 @@
 import { StyleSheet, TextInput, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
+import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 
 const StartGameScreen = () => {
   return (
     <View style={styles.inputContainer}>
-      <TextInput
-        style={styles.textInputStyles}
-        keyboardType="numeric"
-        maxLength={2}
-      />
+      <View style={styles.inputContainerStyles}>
+        <PrimaryTitle>Enter a Number</PrimaryTitle>
+        <TextInput
+          style={styles.textInputStyles}
+          keyboardType="numeric"
+          maxLength={2}
+        />
+      </View>
       <View style={styles.buttonsContainer}>
-        <PrimaryButton>Reset</PrimaryButton>
-        <PrimaryButton>Confirm</PrimaryButton>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton>Reset</PrimaryButton>
+        </View>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton>Confirm</PrimaryButton>
+        </View>
       </View>
     </View>
   )
@@ -43,7 +51,14 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     fontWeight: 'bold',
   },
-  buttonsContainer:{
-    gap: 8
-  }
+  inputContainerStyles: {
+    alignItems: 'center',
+  },
+  buttonsContainer: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  buttonContainer:{
+    width: '50%'
+  },
 })
