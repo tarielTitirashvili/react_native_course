@@ -2,8 +2,13 @@ import { Alert, StyleSheet, TextInput, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { useState } from 'react'
+import { GAME_SCREENS } from '../constants'
 
-const StartGameScreen = () => {
+const StartGameScreen = (props) => {
+  const {
+    handleChangeScreen,
+    handleSaveUserSelectedNumber,
+  } = props
   const [enteredNumber, setEnteredNumber] = useState('')
 
   const handleChangeText = (text) => {
@@ -15,28 +20,28 @@ const StartGameScreen = () => {
   }
 
   const showAlert = () =>
-    Alert.alert(
-      'Invalid number!',
-      'Enter number Between 0 to 99',
-      [
-        {
-          text: 'Okay',
-          onPress: () => handleResetInput(''),
-          style: 'destructive',
-        },
-      ],
-    )
+    Alert.alert('Invalid number!', 'Enter number Between 0 to 99', [
+      {
+        text: 'Okay',
+        onPress: () => handleResetInput(''),
+        style: 'destructive',
+      },
+    ])
 
   const handlePressConfirm = () => {
     const enteredNumberNum = parseInt(enteredNumber)
 
-    if (isNaN(enteredNumberNum) || enteredNumberNum < 0 || enteredNumberNum > 99) {
+    if (
+      isNaN(enteredNumberNum) ||
+      enteredNumberNum < 0 ||
+      enteredNumberNum > 99
+    ) {
       showAlert()
       return
     }
-    console.log('valid number!')
+    handleChangeScreen(GAME_SCREENS.GameScreen)
+    handleSaveUserSelectedNumber(enteredNumberNum)
   }
-
 
   return (
     <View style={styles.inputContainer}>
@@ -69,7 +74,6 @@ export default StartGameScreen
 
 const styles = StyleSheet.create({
   inputContainer: {
-    marginVertical: 60,
     marginHorizontal: 12,
     padding: 16,
     borderRadius: 12,

@@ -2,8 +2,45 @@ import { StatusBar } from 'expo-status-bar'
 import { Image, StyleSheet } from 'react-native'
 import StartGameScreen from './screens/StartGameScreen'
 import { LinearGradient } from 'expo-linear-gradient'
+import { GAME_SCREENS } from './constants'
+import { useState } from 'react'
+import GameScreen from './screens/GameScreen'
+import GameOverScreen from './screens/GameOverScreen'
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 
 export default function App() {
+  const [userNumber, setUserNumber] = useState()
+  const [screen, setScreen] = useState(GAME_SCREENS.GameScreen)
+  let activeScreen = (
+    <StartGameScreen
+      handleChangeScreen={handleChangeScreen}
+      handleSaveUserSelectedNumber={handleSaveUserSelectedNumber}
+    />
+  )
+
+  const handleChangeScreen = (screen) => {
+    setScreen(screen)
+  }
+  const handleSaveUserSelectedNumber = (selectedNumber) => {
+    setUserNumber(selectedNumber)
+  }
+  switch (screen) {
+    case GAME_SCREENS.StartGameScreen:
+      activeScreen = (
+        <StartGameScreen
+          handleChangeScreen={handleChangeScreen}
+          handleSaveUserSelectedNumber={handleSaveUserSelectedNumber}
+        />
+      )
+      break
+    case GAME_SCREENS.GameScreen:
+      activeScreen = <GameScreen userNumber={userNumber} handleChangeScreen={handleChangeScreen} />
+      break
+    case GAME_SCREENS.GameOverScreen:
+      activeScreen = <GameOverScreen handleChangeScreen={handleChangeScreen} />
+      break
+  }
+
   return (
     <LinearGradient
       colors={['#920a4e', '#ddb52f']}
@@ -19,11 +56,13 @@ export default function App() {
           bottom: 0,
           width: '100%',
           height: '100%',
-          opacity: 0.5
+          opacity: 0.5,
         }}
         resizeMode="cover"
       />
-      <StartGameScreen />
+      <SafeAreaProvider>
+        <SafeAreaView style={{ flex: 1 }}>{activeScreen}</SafeAreaView>
+      </SafeAreaProvider>
     </LinearGradient>
   )
 }
