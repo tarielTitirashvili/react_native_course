@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
-import { GAME_SCREENS } from '../constants'
+import { GAME_SCREENS } from '../screens'
 
 const GameOverScreen = (props) => {
   const { handleChangeScreen } = props

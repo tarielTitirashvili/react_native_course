@@ -1,5 +1,6 @@
 import React from 'react'
 import { StyleSheet, Text } from 'react-native'
+import { COLORS } from '../../../constant/colors'
 
 const PrimaryTitle = (props) => {
   const { children } = props
@@ -10,7 +11,7 @@ export default PrimaryTitle
 
 const styles = StyleSheet.create({
   primaryTextStyles: {
-    color: '#ddb52f',
+    color: COLORS.accent500,
     fontWeight: '500',
     fontSize: 22,
   },

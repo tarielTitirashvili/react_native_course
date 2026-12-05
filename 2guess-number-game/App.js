@@ -2,11 +2,12 @@ import { StatusBar } from 'expo-status-bar'
 import { Image, StyleSheet } from 'react-native'
 import StartGameScreen from './screens/StartGameScreen'
 import { LinearGradient } from 'expo-linear-gradient'
-import { GAME_SCREENS } from './constants'
+import { GAME_SCREENS } from './screens'
 import { useState } from 'react'
 import GameScreen from './screens/GameScreen'
 import GameOverScreen from './screens/GameOverScreen'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { COLORS } from './constant/colors'
 
 export default function App() {
   const [userNumber, setUserNumber] = useState()
@@ -43,7 +44,7 @@ export default function App() {
 
   return (
     <LinearGradient
-      colors={['#920a4e', '#ddb52f']}
+      colors={[COLORS.primary550, COLORS.accent500]}
       style={styles.rootScreenStyles}
     >
       <Image

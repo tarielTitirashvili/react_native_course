@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native'
+import { COLORS } from '../../constant/colors'
 
 const PrimaryButton = (props) => {
   const { children, handlePress } = props
@@ -11,7 +12,7 @@ const PrimaryButton = (props) => {
             ? { ...styles.buttonInnerContainerStyles, ...styles.pressed }
             : styles.buttonInnerContainerStyles
         }
-        android_ripple={{ color: '#bb0f65' }}
+        android_ripple={{ color: COLORS.primary500 }}
       >
         <Text style={styles.buttonTextStyles}>{children}</Text>
       </Pressable>
@@ -23,7 +24,7 @@ export default PrimaryButton
 
 const styles = StyleSheet.create({
   buttonOuterContainerStyles: {
-    backgroundColor: '#72063c',
+    backgroundColor: COLORS.primary600,
     borderRadius: 28,
     elevation: 2,
     overflow: 'hidden',
@@ -40,6 +41,5 @@ const styles = StyleSheet.create({
   pressed: {
     //! for ios but will run on android too
     opacity: 0.5,
-    // backgroundColor: '#bb0f65'
   },
 })

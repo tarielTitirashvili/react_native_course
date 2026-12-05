@@ -2,7 +2,8 @@ import { Alert, StyleSheet, TextInput, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { useState } from 'react'
-import { GAME_SCREENS } from '../constants'
+import { GAME_SCREENS } from '../screens'
+import { COLORS } from '../constant/colors'
 
 const StartGameScreen = (props) => {
   const {
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     padding: 16,
     borderRadius: 12,
-    backgroundColor: '#4e0329',
+    backgroundColor: COLORS.primary800,
     elevation: 8,
     shadowColor: 'red',
     shadowOffset: { width: 6, height: 2 },
@@ -89,9 +90,9 @@ const styles = StyleSheet.create({
     width: 50,
     fontSize: 32,
     textAlign: 'center',
-    borderBottomColor: '#ddb52f',
+    borderBottomColor: COLORS.accent500,
     borderBottomWidth: 2,
-    color: '#ddb52f',
+    color: COLORS.accent500,
     marginVertical: 8,
     fontWeight: 'bold',
   },

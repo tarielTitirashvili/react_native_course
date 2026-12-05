@@ -1,6 +1,8 @@
 import { StyleSheet, Text, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
-import { GAME_SCREENS } from '../constants'
+import { GAME_SCREENS } from '../screens'
+import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
+import { COLORS } from '../constant/colors'
 
 const GameScreen = (props) => {
   const { userNumber, handleChangeScreen } = props
@@ -9,7 +11,9 @@ const GameScreen = (props) => {
   }
   return (
     <View style={styles.gameContainer}>
-      <Text>Opponent's Guess</Text>
+      <View style={styles.titleContainer}>
+        <PrimaryTitle>Opponent's Guess</PrimaryTitle>
+      </View>
       <Text>Guess</Text>
       <View>
         <Text>Higher or Lower</Text>
@@ -28,4 +32,10 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     flex: 1
   },
+  titleContainer: {
+    alignItems: 'center',
+    borderWidth: 2,
+    borderColor: COLORS.accent500,
+    padding: 8
+  }
 })
