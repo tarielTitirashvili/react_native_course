@@ -3,8 +3,10 @@ import { StyleSheet, Text } from 'react-native'
 import { COLORS } from '../../../constant/colors'
 
 const PrimaryTitle = (props) => {
-  const { children } = props
-  return <Text style={styles.primaryTextStyles}>{children}</Text>
+  const { children, style = {} } = props
+  return (
+    <Text style={{ ...styles.primaryTextStyles, ...style }}>{children}</Text>
+  )
 }
 
 export default PrimaryTitle

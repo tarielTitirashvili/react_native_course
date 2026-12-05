@@ -1,22 +1,96 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { Alert, StyleSheet, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import { GAME_SCREENS } from '../screens'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { COLORS } from '../constant/colors'
+import { useRef, useState } from 'react'
+import NumberContainer from '../components/game/NumberContainer'
+
+function generateRandomBetween(min, max, exclude) {
+  const rndNum = Math.floor(Math.random() * (max - min)) + min
+
+  if (rndNum === exclude) {
+    return generateRandomBetween(min, max, exclude)
+  } else {
+    return rndNum
+  }
+}
 
 const GameScreen = (props) => {
   const { userNumber, handleChangeScreen } = props
+
+  const boundariesRef = useRef({
+    min: 1,
+    max: 100,
+  })
+  const deviseWonRef = useRef(false)
+
+  const initialGuess = generateRandomBetween(
+    boundariesRef.current.min,
+    boundariesRef.current.max,
+    userNumber,
+  )
+  const [currentGuess, setCurrentGuess] = useState(initialGuess)
+
   const handlePressBack = () => {
     handleChangeScreen(GAME_SCREENS.StartGameScreen)
   }
+
+  const updateGuess = () => {
+    const newGuess = generateRandomBetween(
+      boundariesRef.current.min,
+      boundariesRef.current.max,
+      currentGuess,
+    )
+    if (newGuess === userNumber) {
+      handleChangeScreen(GAME_SCREENS.GameOverScreen)
+    }
+    setCurrentGuess(newGuess)
+  }
+
+  const handleNextGuess = (direction) => {
+    if (
+      (direction === 'lower' && currentGuess < userNumber) ||
+      (direction === 'greater' && currentGuess > userNumber)
+    ) {
+      return Alert.alert('Do not lie', 'you should provide valid direction!', [
+        {
+          text: 'Okay',
+          // onPress: () => handleResetInput(''),
+          style: 'destructive',
+        },
+      ])
+    }
+    if (deviseWonRef.current) return
+
+    if (direction === 'greater') {
+      boundariesRef.current.min = currentGuess + 1
+      updateGuess()
+    }
+    if (direction === 'lower') {
+      boundariesRef.current.max = currentGuess
+      updateGuess()
+    }
+  }
+
   return (
     <View style={styles.gameContainer}>
       <View style={styles.titleContainer}>
         <PrimaryTitle>Opponent's Guess</PrimaryTitle>
       </View>
-      <Text>Guess</Text>
-      <View>
-        <Text>Higher or Lower</Text>
+      <NumberContainer>{currentGuess}</NumberContainer>
+      <View style={styles.buttonsContainer}>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
+            +
+          </PrimaryButton>
+        </View>
+
+        <View style={styles.buttonContainer}>
+          <PrimaryButton handlePress={handleNextGuess.bind(this, 'lower')}>
+            -
+          </PrimaryButton>
+        </View>
       </View>
       <PrimaryButton handlePress={handlePressBack}>back</PrimaryButton>
     </View>
@@ -30,12 +104,21 @@ const styles = StyleSheet.create({
     marginHorizontal: 12,
     padding: 16,
     borderRadius: 12,
-    flex: 1
+    flex: 1,
   },
   titleContainer: {
     alignItems: 'center',
     borderWidth: 2,
     borderColor: COLORS.accent500,
-    padding: 8
-  }
+    padding: 8,
+    borderRadius: 8,
+  },
+  buttonsContainer: {
+    flexDirection: 'row',
+    gap: 6,
+    marginVertical: 24,
+  },
+  buttonContainer: {
+    width: '50%',
+  },
 })
