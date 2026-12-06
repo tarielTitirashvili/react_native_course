@@ -6,6 +6,7 @@ import { COLORS } from '../constant/colors'
 import { useRef, useState } from 'react'
 import NumberContainer from '../components/game/NumberContainer'
 import InfoCard from '../components/cards/infoCard'
+import Ionicons from '@expo/vector-icons/Ionicons'
 
 function generateRandomBetween(min, max, exclude) {
   const rndNum = Math.floor(Math.random() * (max - min)) + min
@@ -85,12 +86,12 @@ const GameScreen = (props) => {
         <View style={styles.buttonsContainer}>
           <View style={styles.buttonContainer}>
             <PrimaryButton handlePress={handleNextGuess.bind(this, 'lower')}>
-              -
+              <Ionicons name="remove" size={24} color={COLORS.accent500} />
             </PrimaryButton>
           </View>
           <View style={styles.buttonContainer}>
             <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
-              +
+              <Ionicons name="add" size={24} color={COLORS.accent500} />
             </PrimaryButton>
           </View>
         </View>
