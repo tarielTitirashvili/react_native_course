@@ -1,7 +1,9 @@
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { Dimensions, Image, StyleSheet, Text, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { COLORS } from '../constant/colors'
+
+const deviceParams = Dimensions.get('window')
 
 const GameOverScreen = (props) => {
   const { countMovesRef, userNumber, restartGame, guessRounds } = props
@@ -53,8 +55,8 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   imageContainer: {
-    width: 300,
-    height: 300,
+    width: deviceParams.width > 400 ? 300 : 240,
+    height: deviceParams.width > 400 ? 300 : 240,
     borderRadius: 150,
     overflow: 'hidden',
     marginBottom: 24,
