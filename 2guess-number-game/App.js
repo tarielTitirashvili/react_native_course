@@ -1,9 +1,9 @@
 import { StatusBar } from 'expo-status-bar'
 import { useFonts } from 'expo-font'
 import { Image, StyleSheet } from 'react-native'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
-import AppLoading from 'expo-app-loading'
+import * as SplashScreen from 'expo-splash-screen'
 
 import StartGameScreen from './screens/StartGameScreen'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -12,9 +12,12 @@ import GameScreen from './screens/GameScreen'
 import GameOverScreen from './screens/GameOverScreen'
 import { COLORS } from './constant/colors'
 
+SplashScreen.preventAutoHideAsync()
+
 export default function App() {
   const [userNumber, setUserNumber] = useState()
   const [screen, setScreen] = useState(GAME_SCREENS.GameScreen)
+  const countMovesRef = useRef(0)
 
   const [fontsLoaded] = useFonts({
     'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
@@ -48,11 +51,18 @@ export default function App() {
         <GameScreen
           userNumber={userNumber}
           handleChangeScreen={handleChangeScreen}
+          countMovesRef={countMovesRef}
         />
       )
       break
     case GAME_SCREENS.GameOverScreen:
-      activeScreen = <GameOverScreen handleChangeScreen={handleChangeScreen} />
+      activeScreen = (
+        <GameOverScreen
+          userNumber={userNumber}
+          countMovesRef={countMovesRef}
+          handleChangeScreen={handleChangeScreen}
+        />
+      )
       break
   }
 
@@ -62,8 +72,8 @@ export default function App() {
     }
   }, [])
 
-  if(!fontsLoaded){
-    return <AppLoading />
+  if (!fontsLoaded) {
+    return null
   }
 
   return (
@@ -98,3 +108,4 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
 })
+SplashScreen.hideAsync()

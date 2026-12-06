@@ -1,22 +1,84 @@
-import { Text, View } from 'react-native'
+import { Image, StyleSheet, Text, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import { GAME_SCREENS } from '../screens'
+import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
+import { COLORS } from '../constant/colors'
 
 const GameOverScreen = (props) => {
-  const { handleChangeScreen } = props
-  const handlePressBack = () =>{
+  const { handleChangeScreen, countMovesRef, userNumber } = props
+  const handlePressBack = () => {
+    countMovesRef.current = 0
     handleChangeScreen(GAME_SCREENS.StartGameScreen)
   }
   return (
-    <View>
-      <Text>GameOverScreen!!!</Text>
-      <Text>GameOverScreen!!!</Text>
-      <Text>GameOverScreen!!!</Text>
-      <PrimaryButton handlePress={handlePressBack} >
-        back
+    <View style={styles.screenContainer}>
+      <View style={styles.titleContainer}>
+        <PrimaryTitle style={styles.titleStyles}>GAME OVER!</PrimaryTitle>
+      </View>
+      <View style={styles.imageContainer}>
+        <Image
+          style={styles.imageStyles}
+          source={require('../assets/success.png')}
+        />
+      </View>
+      <PrimaryTitle style={styles.summaryTextStyles}>
+        your phone needed
+        <Text style={styles.numberTextStyles}>{countMovesRef.current}</Text>
+        rounds to guess the number
+        <Text style={styles.numberTextStyles}>{userNumber}</Text>.
+      </PrimaryTitle>
+      <PrimaryButton handlePress={handlePressBack}>
+        START NEW GAME!
       </PrimaryButton>
     </View>
   )
 }
 
 export default GameOverScreen
+
+const styles = StyleSheet.create({
+  screenContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+  },
+  titleStyles: {
+    color: COLORS.neutral100,
+    fontWeight: 900,
+  },
+  titleContainer: {
+    borderWidth: 4,
+    borderColor: COLORS.neutral100,
+    borderRadius: 12,
+    paddingHorizontal: 24,
+    width: '80%',
+    alignItems: 'center',
+    paddingVertical: 24,
+    marginBottom: 24,
+  },
+  imageContainer: {
+    width: 300,
+    height: 300,
+    borderRadius: 150,
+    overflow: 'hidden',
+    marginBottom: 24,
+    borderWidth: 8,
+    borderColor: COLORS.accent500,
+  },
+  imageStyles: {
+    width: '100%',
+    height: '100%',
+  },
+  summaryTextStyles: {
+    color: COLORS.neutral100,
+    textAlign: 'center',
+    fontSize: 24,
+    marginBottom: 12,
+  },
+  numberTextStyles: {
+    fontFamily: 'open-sans',
+    color: COLORS.primary550,
+    fontWeight: 900,
+    fontSize: 30,
+  },
+})

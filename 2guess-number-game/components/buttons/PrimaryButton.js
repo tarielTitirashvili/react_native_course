@@ -37,6 +37,7 @@ const styles = StyleSheet.create({
   buttonTextStyles: {
     color: '#FFF',
     textAlign: 'center',
+    fontFamily: 'open-sans'
   },
   pressed: {
     //! for ios but will run on android too
