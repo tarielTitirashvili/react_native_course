@@ -5,6 +5,7 @@ import {
   TextInput,
   useWindowDimensions,
   View,
+  KeyboardAvoidingView,
 } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
@@ -56,37 +57,41 @@ const StartGameScreen = (props) => {
   }
 
   return (
-    <View
-      style={[
-        styles.screenContainer,
-        { gap: containerGap, marginTop: containerMarginTop },
-      ]}
-    >
-      <PrimaryTitle style={styles.titleStyles}>Guess my number</PrimaryTitle>
-      <InfoCard>
-        <View style={styles.inputContainerStyles}>
-          <PrimaryTitle>Enter a Number</PrimaryTitle>
-          <TextInput
-            style={styles.textInputStyles}
-            keyboardType="numeric"
-            maxLength={2}
-            value={enteredNumber}
-            onChangeText={handleChangeText}
-            autoCorrect={false}
-          />
-        </View>
-        <View style={styles.buttonsContainer}>
-          <View style={styles.buttonContainer}>
-            <PrimaryButton handlePress={handleResetInput}>Reset</PrimaryButton>
+    <KeyboardAvoidingView behavior='height'>
+      <View
+        style={[
+          styles.screenContainer,
+          { gap: containerGap, marginTop: containerMarginTop },
+        ]}
+      >
+        <PrimaryTitle style={styles.titleStyles}>Guess my number</PrimaryTitle>
+        <InfoCard>
+          <View style={styles.inputContainerStyles}>
+            <PrimaryTitle>Enter a Number</PrimaryTitle>
+            <TextInput
+              style={styles.textInputStyles}
+              keyboardType="numeric"
+              maxLength={2}
+              value={enteredNumber}
+              onChangeText={handleChangeText}
+              autoCorrect={false}
+            />
           </View>
-          <View style={styles.buttonContainer}>
-            <PrimaryButton handlePress={handlePressConfirm}>
-              Confirm
-            </PrimaryButton>
+          <View style={styles.buttonsContainer}>
+            <View style={styles.buttonContainer}>
+              <PrimaryButton handlePress={handleResetInput}>
+                Reset
+              </PrimaryButton>
+            </View>
+            <View style={styles.buttonContainer}>
+              <PrimaryButton handlePress={handlePressConfirm}>
+                Confirm
+              </PrimaryButton>
+            </View>
           </View>
-        </View>
-      </InfoCard>
-    </View>
+        </InfoCard>
+      </View>
+    </KeyboardAvoidingView>
   )
 }
 
