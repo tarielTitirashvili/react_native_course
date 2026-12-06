@@ -1,15 +1,11 @@
 import { Image, StyleSheet, Text, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
-import { GAME_SCREENS } from '../screens'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { COLORS } from '../constant/colors'
 
 const GameOverScreen = (props) => {
-  const { handleChangeScreen, countMovesRef, userNumber } = props
-  const handlePressBack = () => {
-    countMovesRef.current = 0
-    handleChangeScreen(GAME_SCREENS.StartGameScreen)
-  }
+  const { countMovesRef, userNumber, restartGame, guessRounds } = props
+
   return (
     <View style={styles.screenContainer}>
       <View style={styles.titleContainer}>
@@ -25,11 +21,11 @@ const GameOverScreen = (props) => {
         your phone needed
         <Text style={styles.numberTextStyles}>{countMovesRef.current}</Text>
         rounds to guess the number
-        <Text style={styles.numberTextStyles}>{userNumber}</Text>.
+        <Text style={styles.numberTextStyles}>{userNumber}</Text>, and best
+        Result off phone was
+        <Text style={styles.numberTextStyles}>{Math.min(...guessRounds)}</Text>
       </PrimaryTitle>
-      <PrimaryButton handlePress={handlePressBack}>
-        START NEW GAME!
-      </PrimaryButton>
+      <PrimaryButton handlePress={restartGame}>START NEW GAME!</PrimaryButton>
     </View>
   )
 }

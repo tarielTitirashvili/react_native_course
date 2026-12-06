@@ -15,9 +15,16 @@ import { COLORS } from './constant/colors'
 SplashScreen.preventAutoHideAsync()
 
 export default function App() {
-  const [userNumber, setUserNumber] = useState()
-  const [screen, setScreen] = useState(GAME_SCREENS.GameScreen)
+  const [userNumber, setUserNumber] = useState(null)
+  const [screen, setScreen] = useState(GAME_SCREENS.StartGameScreen)
+  const [guessRounds, setGuessRounds] = useState([])
   const countMovesRef = useRef(0)
+
+  const restartGame = () => {
+    countMovesRef.current = 0
+    setUserNumber(null)
+    setScreen(GAME_SCREENS.StartGameScreen)
+  }
 
   const [fontsLoaded] = useFonts({
     'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
@@ -52,6 +59,7 @@ export default function App() {
           userNumber={userNumber}
           handleChangeScreen={handleChangeScreen}
           countMovesRef={countMovesRef}
+          setGuessRounds={setGuessRounds}
         />
       )
       break
@@ -60,7 +68,8 @@ export default function App() {
         <GameOverScreen
           userNumber={userNumber}
           countMovesRef={countMovesRef}
-          handleChangeScreen={handleChangeScreen}
+          guessRounds={guessRounds}
+          restartGame={restartGame}
         />
       )
       break

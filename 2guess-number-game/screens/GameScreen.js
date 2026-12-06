@@ -19,7 +19,7 @@ function generateRandomBetween(min, max, exclude) {
 }
 
 const GameScreen = (props) => {
-  const { userNumber, handleChangeScreen, countMovesRef } = props
+  const { userNumber, handleChangeScreen, countMovesRef, setGuessRounds } = props
 
   const boundariesRef = useRef({
     min: 1,
@@ -42,6 +42,7 @@ const GameScreen = (props) => {
     )
     countMovesRef.current = countMovesRef.current + 1
     if (newGuess === userNumber) {
+      setGuessRounds(prev => [countMovesRef.current, ...prev])
       handleChangeScreen(GAME_SCREENS.GameOverScreen)
     }
     setCurrentGuess(newGuess)
