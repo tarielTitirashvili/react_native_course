@@ -1,17 +1,26 @@
 import { StatusBar } from 'expo-status-bar'
+import { useFonts } from 'expo-font'
 import { Image, StyleSheet } from 'react-native'
+import { useEffect, useState } from 'react'
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import AppLoading from 'expo-app-loading'
+
 import StartGameScreen from './screens/StartGameScreen'
 import { LinearGradient } from 'expo-linear-gradient'
 import { GAME_SCREENS } from './screens'
-import { useState } from 'react'
 import GameScreen from './screens/GameScreen'
 import GameOverScreen from './screens/GameOverScreen'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { COLORS } from './constant/colors'
 
 export default function App() {
   const [userNumber, setUserNumber] = useState()
   const [screen, setScreen] = useState(GAME_SCREENS.GameScreen)
+
+  const [fontsLoaded] = useFonts({
+    'open-sans': require('./assets/fonts/OpenSans-Regular.ttf'),
+    'open-sans-bold': require('./assets/fonts/OpenSans-Bold.ttf'),
+  })
+
   let activeScreen = (
     <StartGameScreen
       handleChangeScreen={handleChangeScreen}
@@ -35,11 +44,26 @@ export default function App() {
       )
       break
     case GAME_SCREENS.GameScreen:
-      activeScreen = <GameScreen userNumber={userNumber} handleChangeScreen={handleChangeScreen} />
+      activeScreen = (
+        <GameScreen
+          userNumber={userNumber}
+          handleChangeScreen={handleChangeScreen}
+        />
+      )
       break
     case GAME_SCREENS.GameOverScreen:
       activeScreen = <GameOverScreen handleChangeScreen={handleChangeScreen} />
       break
+  }
+
+  useEffect(() => {
+    if (userNumber === undefined) {
+      setScreen(GAME_SCREENS.StartGameScreen)
+    }
+  }, [])
+
+  if(!fontsLoaded){
+    return <AppLoading />
   }
 
   return (

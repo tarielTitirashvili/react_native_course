@@ -14,5 +14,6 @@ const styles = StyleSheet.create({
     color: COLORS.accent500,
     fontWeight: '500',
     fontSize: 22,
+    fontFamily: 'open-sans-bold'
   },
 })

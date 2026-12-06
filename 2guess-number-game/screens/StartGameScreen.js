@@ -85,7 +85,8 @@ const styles = StyleSheet.create({
     borderColor: COLORS.neutral100,
     borderRadius: 12,
     padding: 8,
-    width: '50%',
+    width: '70%',
+    textAlign: 'center',
     color: COLORS.neutral100,
   },
   textInputStyles: {
