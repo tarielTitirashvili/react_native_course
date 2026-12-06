@@ -1,4 +1,11 @@
-import { Alert, StyleSheet, TextInput, View } from 'react-native'
+import {
+  Alert,
+  Dimensions,
+  StyleSheet,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { useState } from 'react'
@@ -6,9 +13,15 @@ import { GAME_SCREENS } from '../screens'
 import { COLORS } from '../constant/colors'
 import InfoCard from '../components/cards/infoCard'
 
+const deviceParams = Dimensions.get('window')
+
 const StartGameScreen = (props) => {
   const { handleChangeScreen, handleSaveUserSelectedNumber } = props
   const [enteredNumber, setEnteredNumber] = useState('')
+
+  const { height } = useWindowDimensions()
+  const containerGap = height > 450 ? 24 : 12
+  const containerMarginTop = height > 450 ? 32 : 8
 
   const handleChangeText = (text) => {
     setEnteredNumber(text)
@@ -43,7 +56,12 @@ const StartGameScreen = (props) => {
   }
 
   return (
-    <View style={styles.screenContainer}>
+    <View
+      style={[
+        styles.screenContainer,
+        { gap: containerGap, marginTop: containerMarginTop },
+      ]}
+    >
       <PrimaryTitle style={styles.titleStyles}>Guess my number</PrimaryTitle>
       <InfoCard>
         <View style={styles.inputContainerStyles}>
@@ -77,8 +95,6 @@ export default StartGameScreen
 const styles = StyleSheet.create({
   screenContainer: {
     alignItems: 'center',
-    gap: 24,
-    marginTop: 32,
   },
   titleStyles: {
     borderWidth: 2,
