@@ -106,13 +106,16 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 12,
     flex: 1,
+    alignItems: 'center',
   },
   titleContainer: {
     alignItems: 'center',
     borderWidth: 2,
     borderColor: COLORS.neutral100,
-    padding: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 32,
     borderRadius: 8,
+    maxWidth: '80%'
   },
   titleStyles: {
     color: COLORS.neutral100,
