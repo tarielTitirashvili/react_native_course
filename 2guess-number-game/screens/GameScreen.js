@@ -80,18 +80,19 @@ const GameScreen = (props) => {
         <PrimaryTitle style={styles.titleStyles}>Opponent's Guess</PrimaryTitle>
       </View>
       <NumberContainer>{currentGuess}</NumberContainer>
-      <InfoCard style={styles.buttonsContainer}>
+      <InfoCard style={styles.cardStyles}>
         <PrimaryTitle> Lower or higher?</PrimaryTitle>
-        <View style={styles.buttonContainer}>
-          <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
-            +
-          </PrimaryButton>
-        </View>
-
-        <View style={styles.buttonContainer}>
-          <PrimaryButton handlePress={handleNextGuess.bind(this, 'lower')}>
-            -
-          </PrimaryButton>
+        <View style={styles.buttonsContainer}>
+          <View style={styles.buttonContainer}>
+            <PrimaryButton handlePress={handleNextGuess.bind(this, 'lower')}>
+              -
+            </PrimaryButton>
+          </View>
+          <View style={styles.buttonContainer}>
+            <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
+              +
+            </PrimaryButton>
+          </View>
         </View>
       </InfoCard>
     </View>
@@ -115,14 +116,19 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   titleStyles: {
-    color: COLORS.neutral100
+    color: COLORS.neutral100,
   },
-  buttonsContainer: {
+  cardStyles: {
     alignItems: 'center',
     gap: 6,
     marginVertical: 24,
   },
+  buttonsContainer: {
+    marginTop: 24,
+    flexDirection: 'row',
+    gap: 12,
+  },
   buttonContainer: {
-    width: 80,
+    width: '50%',
   },
 })

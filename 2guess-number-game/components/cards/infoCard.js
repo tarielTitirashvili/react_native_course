@@ -4,7 +4,7 @@ import { COLORS } from '../../constant/colors'
 
 const InfoCard = (props) => {
   const { children, style } = props
-  return <View style={{ ...styles.cardContainer, ...style }}>{children}</View>
+  return <View style={[styles.cardContainer, style ]}>{children}</View>
 }
 
 export default InfoCard

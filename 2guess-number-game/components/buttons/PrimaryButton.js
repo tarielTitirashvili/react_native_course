@@ -9,7 +9,7 @@ const PrimaryButton = (props) => {
         onPress={handlePress}
         style={({ pressed }) =>
           pressed
-            ? { ...styles.buttonInnerContainerStyles, ...styles.pressed }
+            ? [styles.buttonInnerContainerStyles, styles.pressed]
             : styles.buttonInnerContainerStyles
         }
         android_ripple={{ color: COLORS.primary500 }}

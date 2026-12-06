@@ -4,9 +4,7 @@ import { COLORS } from '../../../constant/colors'
 
 const PrimaryTitle = (props) => {
   const { children, style = {} } = props
-  return (
-    <Text style={{ ...styles.primaryTextStyles, ...style }}>{children}</Text>
-  )
+  return <Text style={[styles.primaryTextStyles, style]}>{children}</Text>
 }
 
 export default PrimaryTitle
