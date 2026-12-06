@@ -5,6 +5,7 @@ import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { COLORS } from '../constant/colors'
 import { useRef, useState } from 'react'
 import NumberContainer from '../components/game/NumberContainer'
+import InfoCard from '../components/cards/infoCard'
 
 function generateRandomBetween(min, max, exclude) {
   const rndNum = Math.floor(Math.random() * (max - min)) + min
@@ -76,10 +77,11 @@ const GameScreen = (props) => {
   return (
     <View style={styles.gameContainer}>
       <View style={styles.titleContainer}>
-        <PrimaryTitle>Opponent's Guess</PrimaryTitle>
+        <PrimaryTitle style={styles.titleStyles}>Opponent's Guess</PrimaryTitle>
       </View>
       <NumberContainer>{currentGuess}</NumberContainer>
-      <View style={styles.buttonsContainer}>
+      <InfoCard style={styles.buttonsContainer}>
+        <PrimaryTitle> Lower or higher?</PrimaryTitle>
         <View style={styles.buttonContainer}>
           <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
             +
@@ -91,8 +93,7 @@ const GameScreen = (props) => {
             -
           </PrimaryButton>
         </View>
-      </View>
-      <PrimaryButton handlePress={handlePressBack}>back</PrimaryButton>
+      </InfoCard>
     </View>
   )
 }
@@ -109,16 +110,19 @@ const styles = StyleSheet.create({
   titleContainer: {
     alignItems: 'center',
     borderWidth: 2,
-    borderColor: COLORS.accent500,
+    borderColor: COLORS.neutral100,
     padding: 8,
     borderRadius: 8,
   },
+  titleStyles: {
+    color: COLORS.neutral100
+  },
   buttonsContainer: {
-    flexDirection: 'row',
+    alignItems: 'center',
     gap: 6,
     marginVertical: 24,
   },
   buttonContainer: {
-    width: '50%',
+    width: 80,
   },
 })

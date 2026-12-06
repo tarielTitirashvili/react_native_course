@@ -4,12 +4,10 @@ import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
 import { useState } from 'react'
 import { GAME_SCREENS } from '../screens'
 import { COLORS } from '../constant/colors'
+import InfoCard from '../components/cards/infoCard'
 
 const StartGameScreen = (props) => {
-  const {
-    handleChangeScreen,
-    handleSaveUserSelectedNumber,
-  } = props
+  const { handleChangeScreen, handleSaveUserSelectedNumber } = props
   const [enteredNumber, setEnteredNumber] = useState('')
 
   const handleChangeText = (text) => {
@@ -45,28 +43,31 @@ const StartGameScreen = (props) => {
   }
 
   return (
-    <View style={styles.inputContainer}>
-      <View style={styles.inputContainerStyles}>
-        <PrimaryTitle>Enter a Number</PrimaryTitle>
-        <TextInput
-          style={styles.textInputStyles}
-          keyboardType="numeric"
-          maxLength={2}
-          value={enteredNumber}
-          onChangeText={handleChangeText}
-          autoCorrect={false}
-        />
-      </View>
-      <View style={styles.buttonsContainer}>
-        <View style={styles.buttonContainer}>
-          <PrimaryButton handlePress={handleResetInput}>Reset</PrimaryButton>
+    <View style={styles.screenContainer}>
+      <PrimaryTitle style={styles.titleStyles}>Guess my number</PrimaryTitle>
+      <InfoCard>
+        <View style={styles.inputContainerStyles}>
+          <PrimaryTitle>Enter a Number</PrimaryTitle>
+          <TextInput
+            style={styles.textInputStyles}
+            keyboardType="numeric"
+            maxLength={2}
+            value={enteredNumber}
+            onChangeText={handleChangeText}
+            autoCorrect={false}
+          />
         </View>
-        <View style={styles.buttonContainer}>
-          <PrimaryButton handlePress={handlePressConfirm}>
-            Confirm
-          </PrimaryButton>
+        <View style={styles.buttonsContainer}>
+          <View style={styles.buttonContainer}>
+            <PrimaryButton handlePress={handleResetInput}>Reset</PrimaryButton>
+          </View>
+          <View style={styles.buttonContainer}>
+            <PrimaryButton handlePress={handlePressConfirm}>
+              Confirm
+            </PrimaryButton>
+          </View>
         </View>
-      </View>
+      </InfoCard>
     </View>
   )
 }
@@ -74,16 +75,18 @@ const StartGameScreen = (props) => {
 export default StartGameScreen
 
 const styles = StyleSheet.create({
-  inputContainer: {
-    marginHorizontal: 12,
-    padding: 16,
+  screenContainer: {
+    alignItems: 'center',
+    gap: 24,
+    marginTop: 32,
+  },
+  titleStyles: {
+    borderWidth: 2,
+    borderColor: COLORS.neutral100,
     borderRadius: 12,
-    backgroundColor: COLORS.primary800,
-    elevation: 8,
-    shadowColor: 'red',
-    shadowOffset: { width: 6, height: 2 },
-    shadowRadius: 6,
-    shadowOpacity: 0.3,
+    padding: 8,
+    width: '50%',
+    color: COLORS.neutral100,
   },
   textInputStyles: {
     height: 70,

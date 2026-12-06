@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   container: {
     borderWidth: 4,
     borderColor: COLORS.accent500,
-    padding: 8,
+    padding: 12,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
