@@ -1,8 +1,12 @@
-import { Pressable, View, StyleSheet, Platform } from 'react-native'
+import { Pressable, View, StyleSheet } from 'react-native'
+import {
+  BOX_SHADOW_STYLES,
+  PRESSED_OPACITY_EFFECT_FOR_IOS,
+} from '../sharedStyles/effectsConstants'
 
 const PressableCard = (props) => {
   const { children, style, handlePress, color } = props
-  
+
   return (
     <View style={[styles.cardStyles, style]}>
       <Pressable
@@ -31,16 +35,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   cardStyles: {
-    overflow: Platform.select({ android: 'hidden', ios: 'visible' }),
     borderRadius: 12,
-    // elevation: 4,
-    shadowColor: 'black',
-    shadowOpacity: 0.25,
-    shadowOffset: { width: 0, height: 2 },
-    shadowRadius: 8,
+    ...BOX_SHADOW_STYLES,
   },
-  pressed: {
-    //! for ios but will run on android too
-    opacity: 0.5,
-  },
+  ...PRESSED_OPACITY_EFFECT_FOR_IOS,
 })

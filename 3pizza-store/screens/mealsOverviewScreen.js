@@ -16,7 +16,7 @@ const MealsOverviewScreen = () => {
       <FlatList
         data={categoryMeals}
         keyExtractor={(item) => item.id}
-        renderItem={(itemData) => <MealItem item={itemData.item} />}
+        renderItem={(itemData) => <MealItem {...itemData.item} />}
       />
     </View>
   )
