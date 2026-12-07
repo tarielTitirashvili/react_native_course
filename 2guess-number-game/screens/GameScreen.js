@@ -1,4 +1,4 @@
-import { Alert, StyleSheet, View } from 'react-native'
+import { Alert, StyleSheet, useWindowDimensions, View } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import { GAME_SCREENS } from '../screens'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
@@ -19,7 +19,9 @@ function generateRandomBetween(min, max, exclude) {
 }
 
 const GameScreen = (props) => {
-  const { userNumber, handleChangeScreen, countMovesRef, setGuessRounds } = props
+  const { userNumber, handleChangeScreen, countMovesRef, setGuessRounds } =
+    props
+  const { width } = useWindowDimensions()
 
   const boundariesRef = useRef({
     min: 1,
@@ -42,7 +44,7 @@ const GameScreen = (props) => {
     )
     countMovesRef.current = countMovesRef.current + 1
     if (newGuess === userNumber) {
-      setGuessRounds(prev => [countMovesRef.current, ...prev])
+      setGuessRounds((prev) => [countMovesRef.current, ...prev])
       handleChangeScreen(GAME_SCREENS.GameOverScreen)
     }
     setCurrentGuess(newGuess)
@@ -72,12 +74,8 @@ const GameScreen = (props) => {
       updateGuess()
     }
   }
-
-  return (
-    <View style={styles.gameContainer}>
-      <View style={styles.titleContainer}>
-        <PrimaryTitle style={styles.titleStyles}>Opponent's Guess</PrimaryTitle>
-      </View>
+  let gameContent = (
+    <>
       <NumberContainer>{currentGuess}</NumberContainer>
       <InfoCard style={styles.cardStyles}>
         <PrimaryTitle> Lower or higher?</PrimaryTitle>
@@ -94,6 +92,33 @@ const GameScreen = (props) => {
           </View>
         </View>
       </InfoCard>
+    </>
+  )
+
+  if (width > 550) {
+    gameContent = (
+      <View style={styles.landscapeDimensionStyles}>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton handlePress={handleNextGuess.bind(this, 'lower')}>
+            <Ionicons name="remove" size={24} color={COLORS.accent500} />
+          </PrimaryButton>
+        </View>
+        <NumberContainer>{currentGuess}</NumberContainer>
+        <View style={styles.buttonContainer}>
+          <PrimaryButton handlePress={handleNextGuess.bind(this, 'greater')}>
+            <Ionicons name="add" size={24} color={COLORS.accent500} />
+          </PrimaryButton>
+        </View>
+      </View>
+    )
+  }
+
+  return (
+    <View style={styles.gameContainer}>
+      <View style={styles.titleContainer}>
+        <PrimaryTitle style={styles.titleStyles}>Opponent's Guess</PrimaryTitle>
+      </View>
+      {gameContent}
     </View>
   )
 }
@@ -108,6 +133,13 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   },
+  landscapeDimensionStyles: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 12,
+    marginHorizontal: 36
+  },
   titleContainer: {
     alignItems: 'center',
     borderWidth: 2,
@@ -115,7 +147,7 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 32,
     borderRadius: 8,
-    maxWidth: '80%'
+    maxWidth: '80%',
   },
   titleStyles: {
     color: COLORS.neutral100,

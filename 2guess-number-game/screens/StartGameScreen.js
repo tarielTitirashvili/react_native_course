@@ -6,6 +6,7 @@ import {
   useWindowDimensions,
   View,
   KeyboardAvoidingView,
+  Platform,
 } from 'react-native'
 import PrimaryButton from '../components/buttons/PrimaryButton'
 import PrimaryTitle from '../components/texts/titles/PrimaryTitle'
@@ -55,7 +56,7 @@ const StartGameScreen = (props) => {
     handleChangeScreen(GAME_SCREENS.GameScreen)
     handleSaveUserSelectedNumber(enteredNumberNum)
   }
-
+  console.log(Platform.constants)
   return (
     <KeyboardAvoidingView behavior='height'>
       <View
@@ -102,8 +103,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   titleStyles: {
-    borderWidth: 2,
-    borderColor: COLORS.neutral100,
+    borderWidth: Platform.OS === 'ios' ? 4 : 2,
+    borderColor: Platform.select({ios: COLORS.neutral100, android: COLORS.accent500}),
     borderRadius: 12,
     padding: 8,
     width: '70%',

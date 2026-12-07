@@ -86,28 +86,31 @@ export default function App() {
   }
 
   return (
-    <LinearGradient
-      colors={[COLORS.primary550, COLORS.accent500]}
-      style={styles.rootScreenStyles}
-    >
-      <Image
-        source={require('./assets/background.png')}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          width: '100%',
-          height: '100%',
-          opacity: 0.5,
-        }}
-        resizeMode="cover"
-      />
-      <SafeAreaProvider>
-        <SafeAreaView style={{ flex: 1 }}>{activeScreen}</SafeAreaView>
-      </SafeAreaProvider>
-    </LinearGradient>
+    <>
+      <StatusBar style='light' />
+      <LinearGradient
+        colors={[COLORS.primary550, COLORS.accent500]}
+        style={styles.rootScreenStyles}
+      >
+        <Image
+          source={require('./assets/background.png')}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '100%',
+            height: '100%',
+            opacity: 0.5,
+          }}
+          resizeMode="cover"
+        />
+        <SafeAreaProvider>
+          <SafeAreaView style={{ flex: 1 }}>{activeScreen}</SafeAreaView>
+        </SafeAreaProvider>
+      </LinearGradient>
+    </>
   )
 }
 

@@ -4,5 +4,6 @@ export const COLORS = {
   primary600: '#72063c',
   primary800: '#4e0329',
   accent500: '#ddb52f',
+  accent800: '#975800',
   neutral100: '#FFF'
 }
