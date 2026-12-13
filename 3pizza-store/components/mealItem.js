@@ -5,7 +5,17 @@ import {
 } from './sharedStyles/effectsConstants'
 
 const MealItem = (props) => {
-  const { title, imageUrl, duration, complexity, affordability } = props
+  const {
+    id,
+    title,
+    imageUrl,
+    duration,
+    complexity,
+    affordability,
+    handlePress,
+  } = props
+
+  const handleLocalePress = () => handlePress(id)
 
   return (
     <Pressable
@@ -13,6 +23,7 @@ const MealItem = (props) => {
         styles.container,
         pressed ? styles.pressed : null,
       ]}
+      onPress={handleLocalePress}
       android_ripple={{ color: '#ccc' }}
     >
       <View>

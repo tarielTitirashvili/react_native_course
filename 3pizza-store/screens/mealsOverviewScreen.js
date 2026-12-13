@@ -2,18 +2,18 @@ import { StyleSheet, View, FlatList } from 'react-native'
 import { MEALS } from '../data/dummyDate'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import MealItem from '../components/mealItem'
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import HeaderTitle from '../components/headerTitle'
 
 const MealsOverviewScreen = () => {
-  const { setOptions } = useNavigation()
+  const { setOptions, navigate } = useNavigation()
   const route = useRoute()
 
   const categoryMeals = MEALS.filter((meal) =>
     meal.categoryIds.includes(route.params.categoryId),
   )
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setOptions({
       headerTitle: () => {
         return <HeaderTitle categoryId={route.params.categoryId} />
@@ -21,12 +21,20 @@ const MealsOverviewScreen = () => {
     })
   }, [])
 
+  const handlePress = (mealId) => {
+    navigate('MealDetails', {
+      mealId,
+    })
+  }
+
   return (
     <View>
       <FlatList
         data={categoryMeals}
         keyExtractor={(item) => item.id}
-        renderItem={(itemData) => <MealItem {...itemData.item} />}
+        renderItem={(itemData) => (
+          <MealItem {...itemData.item} handlePress={handlePress} />
+        )}
       />
     </View>
   )
