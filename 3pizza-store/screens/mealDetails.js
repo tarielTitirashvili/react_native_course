@@ -1,7 +1,8 @@
 import { useNavigation, useRoute } from '@react-navigation/native'
-import { Button, Image, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { MEALS } from '../data/dummyDate'
 import { useLayoutEffect } from 'react'
+import IconButton from '../components/IconButton'
 
 const MealDetails = () => {
   const { setOptions } = useNavigation()
@@ -16,7 +17,7 @@ const MealDetails = () => {
     setOptions({
       title: 'Meal Details',
       headerRight: () => {
-        return <Button title="Save" onPress={handleSavePress} />
+        return <IconButton name="save" color="#03678b" handlePress={handleSavePress} />
       },
     })
   }, [])
@@ -45,16 +46,16 @@ const MealDetails = () => {
         <Text style={styles.secondaryTitleStyles}>Ingredients</Text>
       </View>
       {selectedMeal.ingredients.map((ingredient) => (
-        <View style={styles.ingredientStyles}>
-          <Text key={ingredient}>{ingredient}</Text>
+        <View key={ingredient} style={styles.ingredientStyles}>
+          <Text>{ingredient}</Text>
         </View>
       ))}
       <View style={styles.sectionContainer}>
         <Text style={styles.secondaryTitleStyles}>Steps</Text>
       </View>
       {selectedMeal.steps.map((step) => (
-        <View style={styles.ingredientStyles}>
-          <Text key={step}>{step}</Text>
+        <View key={step} style={styles.ingredientStyles}>
+          <Text>{step}</Text>
         </View>
       ))}
       <View style={styles.emptyGap}></View>
