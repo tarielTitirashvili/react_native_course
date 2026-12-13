@@ -1,33 +1,114 @@
-import { useRoute } from '@react-navigation/native'
-import { Image, StyleSheet, Text, View } from 'react-native'
+import { useNavigation, useRoute } from '@react-navigation/native'
+import { Button, Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { MEALS } from '../data/dummyDate'
+import { useLayoutEffect } from 'react'
 
 const MealDetails = () => {
+  const { setOptions } = useNavigation()
   const route = useRoute()
   const selectedMeal = MEALS.find((meal) => meal.id === route.params.mealId)
-  console.log(selectedMeal)
+
+  const handleSavePress = () => {
+    console.log('Save Me!')
+  }
+
+  useLayoutEffect(() => {
+    setOptions({
+      title: 'Meal Details',
+      headerRight: () => {
+        return <Button title="Save" onPress={handleSavePress} />
+      },
+    })
+  }, [])
+
+  if (!selectedMeal) {
+    return <Text>Meal not found</Text>
+  }
+
   return (
-    <View style={styles.containerStyles}>
+    <ScrollView contentContainerStyle={styles.containerStyles}>
       <Image
         style={styles.imageStyles}
         source={{ url: selectedMeal.imageUrl }}
       />
-      <Text>{selectedMeal.title}</Text>
-    </View>
+      <Text style={styles.primaryTitleStyles}>{selectedMeal.title}</Text>
+      <View style={styles.detailsContainer}>
+        <Text style={styles.detailStyles}>{selectedMeal.duration}m</Text>
+        <Text style={styles.detailStyles}>
+          {selectedMeal.complexity.toUpperCase()}
+        </Text>
+        <Text style={styles.detailStyles}>
+          {selectedMeal.affordability.toUpperCase()}
+        </Text>
+      </View>
+      <View style={styles.sectionContainer}>
+        <Text style={styles.secondaryTitleStyles}>Ingredients</Text>
+      </View>
+      {selectedMeal.ingredients.map((ingredient) => (
+        <View style={styles.ingredientStyles}>
+          <Text key={ingredient}>{ingredient}</Text>
+        </View>
+      ))}
+      <View style={styles.sectionContainer}>
+        <Text style={styles.secondaryTitleStyles}>Steps</Text>
+      </View>
+      {selectedMeal.steps.map((step) => (
+        <View style={styles.ingredientStyles}>
+          <Text key={step}>{step}</Text>
+        </View>
+      ))}
+      <View style={styles.emptyGap}></View>
+    </ScrollView>
   )
 }
 
 export default MealDetails
 
 const styles = StyleSheet.create({
-  containerStyles:{
+  containerStyles: {
     paddingHorizontal: 12,
     marginVertical: 12,
-    alignItems: 'center'
+    alignItems: 'center',
+    flexGrow: 1,
   },
   imageStyles: {
-    width: '90%',
-    minHeight: 180,
-    borderRadius: 8
+    width: '100%',
+    minHeight: 280,
+    borderRadius: 8,
+  },
+  detailsContainer: {
+    flexDirection: 'row',
+    gap: 12,
+    padding: 12,
+  },
+  detailStyles: {
+    fontSize: 12,
+  },
+  primaryTitleStyles: {
+    fontWeight: 'bold',
+    fontSize: 24,
+  },
+  secondaryTitleStyles: {
+    fontWeight: 'bold',
+    fontSize: 18,
+  },
+  sectionContainer: {
+    borderBottomWidth: 2,
+    padding: 12,
+    marginVertical: 12,
+    alignItems: 'center',
+    width: '80%',
+    borderColor: '#FFF',
+  },
+  ingredientStyles: {
+    borderRadius: 12,
+    backgroundColor: '#fff',
+    width: '50%',
+    alignItems: 'center',
+    marginBottom: 8,
+    padding: 6,
+  },
+  emptyGap: {
+    height: 36,
   },
 })

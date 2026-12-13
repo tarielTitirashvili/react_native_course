@@ -6,7 +6,6 @@ import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MealsOverviewScreen from './screens/mealsOverviewScreen'
 import LogoTitle from './components/logo/logo'
-import HeaderTitle from './components/headerTitle'
 import MealDetails from './screens/mealDetails'
 // import { MEALS } from './data/dummyDate'
 
@@ -40,10 +39,7 @@ export default function App() {
           name="MealsCategories"
           component={CategoriesScreen}
         />
-        <Stack.Screen
-          name="MealsOverview"
-          component={MealsOverviewScreen}
-        />
+        <Stack.Screen name="MealsOverview" component={MealsOverviewScreen} />
         <Stack.Screen
           name="MealDetails"
           component={MealDetails}
