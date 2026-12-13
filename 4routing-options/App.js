@@ -6,13 +6,18 @@ import Welcome from './screens/welcome'
 import User from './screens/user'
 import AntDesign from '@expo/vector-icons/AntDesign'
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5'
+import Home from './screens/home'
+import Profile from './screens/prifile'
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 
-const Drawer = createDrawerNavigator()
+// const Drawer = createDrawerNavigator()
+const Tab = createBottomTabNavigator()
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Drawer.Navigator
+      {/* DRAWER navigator */}
+      {/* <Drawer.Navigator
         screenOptions={{
           headerStyle: {
             backgroundColor: 'red',
@@ -48,7 +53,32 @@ export default function App() {
             },
           }}
         />
-      </Drawer.Navigator>
+      </Drawer.Navigator> */}
+      <Tab.Navigator screenOptions={{
+        tabBarActiveTintColor: '#c2a47d',
+        tabBarActiveBackgroundColor: '#efdcb89c'
+      }}>
+        <Tab.Screen
+          options={{
+            tabBarIcon: ({ color }) => {
+              // active color when selected
+              return <FontAwesome5 name="home" size={24} color={color} />
+            },
+          }}
+          name="Home"
+          component={Home}
+        />
+        <Tab.Screen
+          options={{
+            tabBarIcon: ({ color }) => {
+              // active color when selected
+              return <AntDesign name="aliwangwang" size={24} color={color} />
+            },
+          }}
+          name="Profile"
+          component={Profile}
+        />
+      </Tab.Navigator>
     </NavigationContainer>
   )
 }
