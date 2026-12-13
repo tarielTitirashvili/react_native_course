@@ -41,13 +41,6 @@ export default function App() {
         />
         <Stack.Screen
           name="MealsOverview"
-          options={({ route, navigation }) => {
-            return {
-              headerTitle: () => {
-                return <HeaderTitle categoryId={route.params.categoryId} />
-              },
-            }
-          }}
           component={MealsOverviewScreen}
         />
       </Stack.Navigator>
