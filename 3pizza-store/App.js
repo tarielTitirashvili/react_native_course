@@ -5,10 +5,10 @@ import CategoriesScreen from './screens/categoriesScreen'
 import { NavigationContainer } from '@react-navigation/native'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import MealsOverviewScreen from './screens/mealsOverviewScreen'
+import LogoTitle from './components/logo/logo'
 // import { MEALS } from './data/dummyDate'
 
 export default function App() {
-
   const Stack = createNativeStackNavigator()
   return (
     // <View style={styles.container}>
@@ -17,8 +17,27 @@ export default function App() {
     //       <StatusBar style="light" />
     //       <View style={{ height: '100%' }}>
     <NavigationContainer>
-      <Stack.Navigator initialRouteName='MealsCategories'>
-        <Stack.Screen name="MealsCategories" component={CategoriesScreen} />
+      <Stack.Navigator
+        screenOptions={{
+          title: 'Categories',
+          headerStyle: {
+            backgroundColor: '#58c2dd',
+          },
+          // Header title color
+          headerTintColor: '#660909af',
+          contentStyle: {
+            backgroundColor: '#bfdce3',
+          },
+        }}
+        initialRouteName="MealsCategories"
+      >
+        <Stack.Screen
+          options={{
+            headerTitle: (props) => <LogoTitle {...props} />,
+          }}
+          name="MealsCategories"
+          component={CategoriesScreen}
+        />
         <Stack.Screen name="MealsOverview" component={MealsOverviewScreen} />
       </Stack.Navigator>
     </NavigationContainer>
