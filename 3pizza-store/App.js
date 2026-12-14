@@ -12,6 +12,8 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import FavoritesScreen from './screens/favoritesScreen'
 import { FontAwesome5 } from '@expo/vector-icons'
 import FavoritesContextProvider from './store/context/favorites-context'
+import { Provider } from 'react-redux'
+import { store } from './store/redux/store'
 
 const Stack = createNativeStackNavigator()
 const Drawer = createDrawerNavigator()
@@ -70,35 +72,40 @@ export default function App() {
     //     <SafeAreaView style={{ flex: 1 }}>
     //       <StatusBar style="light" />
     //       <View style={{ height: '100%' }}>
-    <FavoritesContextProvider>
-      <NavigationContainer>
-        <Stack.Navigator
-          screenOptions={{
-            title: 'Categories',
-            headerStyle: {
-              backgroundColor: '#58c2dd',
-            },
-            // Header title color
-            headerTintColor: '#660909af',
-            contentStyle: {
-              backgroundColor: '#bfdce3',
-            },
-          }}
-          initialRouteName="MealsCategories"
-        >
-          <Stack.Screen
-            options={{
-              headerShown: false,
-              // headerTitle: (props) => <LogoTitle {...props} />,
+    <Provider store={store}>
+      <FavoritesContextProvider>
+        <NavigationContainer>
+          <Stack.Navigator
+            screenOptions={{
+              title: 'Categories',
+              headerStyle: {
+                backgroundColor: '#58c2dd',
+              },
+              // Header title color
+              headerTintColor: '#660909af',
+              contentStyle: {
+                backgroundColor: '#bfdce3',
+              },
             }}
-            name="MealsCategories"
-            component={DrawerNavigator}
-          />
-          <Stack.Screen name="MealsOverview" component={MealsOverviewScreen} />
-          <Stack.Screen name="MealDetails" component={MealDetails} />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </FavoritesContextProvider>
+            initialRouteName="MealsCategories"
+          >
+            <Stack.Screen
+              options={{
+                headerShown: false,
+                // headerTitle: (props) => <LogoTitle {...props} />,
+              }}
+              name="MealsCategories"
+              component={DrawerNavigator}
+            />
+            <Stack.Screen
+              name="MealsOverview"
+              component={MealsOverviewScreen}
+            />
+            <Stack.Screen name="MealDetails" component={MealDetails} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </FavoritesContextProvider>
+    </Provider>
     //       </View>
     //     </SafeAreaView>
     //   </SafeAreaProvider>

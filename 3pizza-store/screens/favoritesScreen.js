@@ -1,11 +1,13 @@
-import React, { useContext } from 'react'
+// import React, { useContext } from 'react'
 import { View, FlatList, StyleSheet, Text } from 'react-native'
 import { MEALS } from '../data/dummyDate'
-import { FavoritesContext } from '../store/context/favorites-context'
+// import { FavoritesContext } from '../store/context/favorites-context'
 import MealItem from '../components/mealItem'
+import { useSelector } from 'react-redux'
 
 const FavoritesScreen = () => {
-  const { ids } = useContext(FavoritesContext)
+  // const { ids } = useContext(FavoritesContext)
+  const ids = useSelector((state) => state.favorites.ids)
 
   const favoriteMeals = MEALS.filter((meal) => ids.includes(meal.id))
 
@@ -47,6 +49,6 @@ const styles = StyleSheet.create({
   emptyTextStyles: {
     textAlign: 'center',
     fontSize: 20,
-    fontWeight: 'bold'
+    fontWeight: 'bold',
   },
 })

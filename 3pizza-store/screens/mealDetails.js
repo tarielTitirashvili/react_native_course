@@ -3,23 +3,28 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { MEALS } from '../data/dummyDate'
 import { useLayoutEffect } from 'react'
 import IconButton from '../components/IconButton'
-import { useContext } from 'react'
-import { FavoritesContext } from '../store/context/favorites-context'
+// import { useContext } from 'react'
+// import { FavoritesContext } from '../store/context/favorites-context'
+import { addFavorite, removeFavorite } from '../store/redux/favorites'
+import { useDispatch, useSelector } from 'react-redux'
 
 const MealDetails = () => {
   const { setOptions } = useNavigation()
   const route = useRoute()
   const selectedMeal = MEALS.find((meal) => meal.id === route.params.mealId)
-
-  const { ids, addFavorite, removeFavorite } = useContext(FavoritesContext)
+  const dispatch = useDispatch()
+  const ids = useSelector((state) => state.favorites.ids)
+  // const { ids, addFavorite, removeFavorite } = useContext(FavoritesContext)
 
   const isFavorite = ids.includes(selectedMeal.id)
 
   const handleSavePress = () => {
     if (isFavorite) {
-      removeFavorite(selectedMeal.id)
+      // removeFavorite(selectedMeal.id)
+      dispatch(removeFavorite({ id: selectedMeal.id }))
     } else {
-      addFavorite(selectedMeal.id)
+      // addFavorite(selectedMeal.id)
+      dispatch(addFavorite({ id: selectedMeal.id }))
     }
   }
 
