@@ -3,24 +3,40 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { MEALS } from '../data/dummyDate'
 import { useLayoutEffect } from 'react'
 import IconButton from '../components/IconButton'
+import { useContext } from 'react'
+import { FavoritesContext } from '../store/context/favorites-context'
 
 const MealDetails = () => {
   const { setOptions } = useNavigation()
   const route = useRoute()
   const selectedMeal = MEALS.find((meal) => meal.id === route.params.mealId)
 
+  const { ids, addFavorite, removeFavorite } = useContext(FavoritesContext)
+
+  const isFavorite = ids.includes(selectedMeal.id)
+
   const handleSavePress = () => {
-    console.log('Save Me!')
+    if (isFavorite) {
+      removeFavorite(selectedMeal.id)
+    } else {
+      addFavorite(selectedMeal.id)
+    }
   }
 
   useLayoutEffect(() => {
     setOptions({
       title: 'Meal Details',
       headerRight: () => {
-        return <IconButton name="save" color="#03678b" handlePress={handleSavePress} />
+        return (
+          <IconButton
+            name="star"
+            color={isFavorite ? '#ffcc00' : '#03678b'}
+            handlePress={handleSavePress}
+          />
+        )
       },
     })
-  }, [])
+  }, [isFavorite])
 
   if (!selectedMeal) {
     return <Text>Meal not found</Text>
