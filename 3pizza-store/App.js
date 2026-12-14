@@ -43,7 +43,6 @@ const DrawerNavigator = () => {
         options={{
           drawerIcon: ({ color }) => {
             // active color when selected
-
             return <FontAwesome5 name="home" size={24} color={color} />
           },
         }}
@@ -54,7 +53,6 @@ const DrawerNavigator = () => {
         options={{
           drawerIcon: ({ color }) => {
             // active color when selected
-
             return <FontAwesome5 name="star" size={24} color={color} />
           },
         }}
