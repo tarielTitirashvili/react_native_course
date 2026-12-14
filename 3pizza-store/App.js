@@ -10,6 +10,7 @@ import MealDetails from './screens/mealDetails'
 // import { MEALS } from './data/dummyDate'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import FavoritesScreen from './screens/favoritesScreen'
+import { FontAwesome5 } from '@expo/vector-icons'
 
 const Stack = createNativeStackNavigator()
 const Drawer = createDrawerNavigator()
@@ -24,13 +25,41 @@ const DrawerNavigator = () => {
         },
         // Header title color
         headerTintColor: '#660909af',
+        drawerActiveBackgroundColor: '#bfdce3',
+        drawerActiveTintColor: '#8a0000af',
+        drawerItemStyle: {
+          borderRadius: 12,
+        },
+        drawerStyle: {
+          backgroundColor: '#58c2dd',
+        },
         contentStyle: {
           backgroundColor: '#bfdce3',
         },
       }}
     >
-      <Drawer.Screen name="categories" component={CategoriesScreen} />
-      <Drawer.Screen name="favorites" component={FavoritesScreen} />
+      <Drawer.Screen
+        options={{
+          drawerIcon: ({ color }) => {
+            // active color when selected
+
+            return <FontAwesome5 name="home" size={24} color={color} />
+          },
+        }}
+        name="categories"
+        component={CategoriesScreen}
+      />
+      <Drawer.Screen
+        options={{
+          drawerIcon: ({ color }) => {
+            // active color when selected
+
+            return <FontAwesome5 name="star" size={24} color={color} />
+          },
+        }}
+        name="favorites"
+        component={FavoritesScreen}
+      />
     </Drawer.Navigator>
   )
 }
