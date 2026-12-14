@@ -8,9 +8,34 @@ import MealsOverviewScreen from './screens/mealsOverviewScreen'
 import LogoTitle from './components/logo/logo'
 import MealDetails from './screens/mealDetails'
 // import { MEALS } from './data/dummyDate'
+import { createDrawerNavigator } from '@react-navigation/drawer'
+import FavoritesScreen from './screens/favoritesScreen'
+
+const Stack = createNativeStackNavigator()
+const Drawer = createDrawerNavigator()
+
+const DrawerNavigator = () => {
+  return (
+    <Drawer.Navigator
+      screenOptions={{
+        title: 'Categories',
+        headerStyle: {
+          backgroundColor: '#58c2dd',
+        },
+        // Header title color
+        headerTintColor: '#660909af',
+        contentStyle: {
+          backgroundColor: '#bfdce3',
+        },
+      }}
+    >
+      <Drawer.Screen name="categories" component={CategoriesScreen} />
+      <Drawer.Screen name="favorites" component={FavoritesScreen} />
+    </Drawer.Navigator>
+  )
+}
 
 export default function App() {
-  const Stack = createNativeStackNavigator()
   return (
     // <View style={styles.container}>
     //   <SafeAreaProvider>
@@ -34,16 +59,14 @@ export default function App() {
       >
         <Stack.Screen
           options={{
-            headerTitle: (props) => <LogoTitle {...props} />,
+            headerShown: false,
+            // headerTitle: (props) => <LogoTitle {...props} />,
           }}
           name="MealsCategories"
-          component={CategoriesScreen}
+          component={DrawerNavigator}
         />
         <Stack.Screen name="MealsOverview" component={MealsOverviewScreen} />
-        <Stack.Screen
-          name="MealDetails"
-          component={MealDetails}
-        />
+        <Stack.Screen name="MealDetails" component={MealDetails} />
       </Stack.Navigator>
     </NavigationContainer>
     //       </View>

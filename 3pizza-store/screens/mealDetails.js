@@ -30,7 +30,7 @@ const MealDetails = () => {
     <ScrollView contentContainerStyle={styles.containerStyles}>
       <Image
         style={styles.imageStyles}
-        source={{ url: selectedMeal.imageUrl }}
+        source={{ uri: selectedMeal.imageUrl }}
       />
       <Text style={styles.primaryTitleStyles}>{selectedMeal.title}</Text>
       <View style={styles.detailsContainer}>
