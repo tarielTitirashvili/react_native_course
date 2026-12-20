@@ -101,7 +101,14 @@ export default function App() {
               name="MealsOverview"
               component={MealsOverviewScreen}
             />
-            <Stack.Screen name="MealDetails" component={MealDetails} />
+            <Stack.Screen
+              name="MealDetails"
+              options={{
+                animation: 'flip',
+                presentation: 'modal',
+              }}
+              component={MealDetails}
+            />
           </Stack.Navigator>
         </NavigationContainer>
       </FavoritesContextProvider>
