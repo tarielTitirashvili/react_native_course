@@ -4,9 +4,19 @@ import { DUMMY_EXPENSES } from '../../constants/dummyData'
 import { StyleSheet, View } from 'react-native'
 
 const AllExpenses = () => {
-  return <View style={styles.containerStyles}>
-    <ExpensesOutput expenses={DUMMY_EXPENSES} />
-  </View>
+  const handlePressExpense = (id) => {
+    navigate('ManageExpense', {
+      expenseId: id,
+    })
+  }
+  return (
+    <View style={styles.containerStyles}>
+      <ExpensesOutput
+        expenses={DUMMY_EXPENSES}
+        handlePressExpense={handlePressExpense}
+      />
+    </View>
+  )
 }
 
 export default AllExpenses
@@ -16,5 +26,4 @@ const styles = StyleSheet.create({
     flex: 1,
     marginVertical: 16,
   },
-  
 })

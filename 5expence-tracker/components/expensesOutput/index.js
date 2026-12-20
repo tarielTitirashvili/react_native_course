@@ -3,7 +3,7 @@ import ExpensesSummary from './expensesSummary'
 import ExpensesList from './expensesList'
 
 const ExpensesOutput = (props) => {
-  const { expenses, expensesPeriod } = props
+  const { expenses, expensesPeriod, handlePressExpense } = props
 
   const totalAmount = expenses.reduce((sum, expense) => {
     return sum + expense.amount
@@ -15,7 +15,7 @@ const ExpensesOutput = (props) => {
         expensesPeriod={expensesPeriod}
         totalAmount={totalAmount}
       />
-      <ExpensesList expenses={expenses} />
+      <ExpensesList expenses={expenses} handlePressExpense={handlePressExpense} />
     </View>
   )
 }

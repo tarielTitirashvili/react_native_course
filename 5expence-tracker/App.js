@@ -4,20 +4,29 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import AllExpenses from './screens/AllExpenses'
 import ManageExpense from './screens/ManageExpense'
 import RecentExpenses from './screens/RecentExpenses'
-import { NavigationContainer } from '@react-navigation/native'
+import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { COLORS } from './constants/colors'
+import IconButton from './components/iconButton'
 
 const Stack = createNativeStackNavigator()
 const BottomTabs = createBottomTabNavigator()
 
 function ExpensesOverview() {
+  const { navigate } = useNavigation()
+  const handlePressPlus = () => {
+    navigate('ManageExpense')
+  }
+
   return (
     <BottomTabs.Navigator
       screenOptions={{
         tabBarActiveTintColor: COLORS.pink,
         tabBarActiveBackgroundColor: COLORS.grayLight,
+        headerRight: () => {
+          return <IconButton name="plus" handlePress={handlePressPlus} />
+        },
       }}
       initialRouteName="RecentExpenses"
     >
@@ -65,7 +74,16 @@ export default function App() {
           }}
         >
           <Stack.Screen name="ExpensesOverview" component={ExpensesOverview} />
-          <Stack.Screen name="ManageExpense" component={ManageExpense} />
+          <Stack.Screen
+            name="ManageExpense"
+            options={{
+              animation: 'flip',
+              presentation: 'modal',
+              headerShown: true,
+              title: 'Add Expense'
+            }}
+            component={ManageExpense}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </>

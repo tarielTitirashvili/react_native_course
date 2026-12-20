@@ -8,13 +8,19 @@ import {
 import { formatDate } from '../../utils/date'
 
 const ExpenseItem = (props) => {
-  const { description, date, amount } = props
+  const { id, description, date, amount, handlePressExpense } = props
+
+  const localeHandlePress = () => {
+    handlePressExpense(id)
+  }
+
   return (
     <Pressable
       style={({ pressed }) => {
         return pressed ? styles.pressed : null
       }}
       android_ripple={{ color: COLORS.fireLight }}
+      onPress={localeHandlePress}
     >
       <View style={styles.itemContainer}>
         <View>

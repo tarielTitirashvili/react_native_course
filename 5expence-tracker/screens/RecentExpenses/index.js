@@ -3,15 +3,27 @@ import { StyleSheet, View } from 'react-native'
 // import { COLORS } from '../../constants/colors'
 import { DUMMY_EXPENSES } from '../../constants/dummyData'
 import ExpensesOutput from '../../components/expensesOutput'
+import { useNavigation } from '@react-navigation/native'
 
 const RecentExpenses = () => {
+  const { navigate } = useNavigation()
+  const handlePressExpense = (id) => {
+    navigate('ManageExpense', {
+      expenseId: id
+    })
+  }
+
   return (
     <View style={styles.containerStyles}>
       {/* <LinearGradient
         colors={[COLORS.pinkFire, COLORS.fireLight, COLORS.fire]}
         style={styles.containerStyles}
       > */}
-        <ExpensesOutput expenses={DUMMY_EXPENSES} expensesPeriod="Last 7 Days" />
+      <ExpensesOutput
+        expenses={DUMMY_EXPENSES}
+        handlePressExpense={handlePressExpense}
+        expensesPeriod="Last 7 Days"
+      />
       {/* </LinearGradient> */}
     </View>
   )
