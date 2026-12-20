@@ -15,7 +15,6 @@ const styles = StyleSheet.create({
   containerStyles: {
     flex: 1,
     marginVertical: 16,
-    marginHorizontal: 12
   },
   
 })

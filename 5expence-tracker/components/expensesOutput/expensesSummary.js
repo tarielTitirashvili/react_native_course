@@ -18,6 +18,8 @@ export default ExpensesSummary
 const styles = StyleSheet.create({
   container: {
     padding: 12,
+    marginHorizontal: 12,
+    marginBottom: 12,
     backgroundColor: COLORS.pinkLight,
     borderRadius: 12,
     flexDirection: 'row',

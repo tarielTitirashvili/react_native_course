@@ -5,5 +5,6 @@ export const COLORS = {
   grayLight: '#e6e6e6',
   fireLight: '#FFAE00',
   fire: '#FC9065',
-  pinkFire: '#F44C7D'
+  pinkFire: '#F44C7D',
+  white: '#fff'
 }
