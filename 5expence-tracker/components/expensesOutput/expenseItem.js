@@ -25,7 +25,7 @@ const ExpenseItem = (props) => {
       <View style={styles.itemContainer}>
         <View>
           <Text>{description}</Text>
-          <Text>{formatDate(date)}</Text>
+          <Text>{formatDate(new Date(date))}</Text>
         </View>
         <View>
           <Text style={styles.amountStyles}>${amount.toFixed(2)}</Text>

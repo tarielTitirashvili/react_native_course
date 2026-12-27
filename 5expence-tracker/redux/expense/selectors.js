@@ -1,0 +1,1 @@
+export const expensesSelector = state => state.expenses.expenses

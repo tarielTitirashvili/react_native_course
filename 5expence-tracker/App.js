@@ -8,7 +8,9 @@ import { NavigationContainer, useNavigation } from '@react-navigation/native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { MaterialCommunityIcons } from '@expo/vector-icons'
 import { COLORS } from './constants/colors'
-import IconButton from './components/iconButton'
+import IconButton from './components/buttons/iconButton'
+import { Provider } from 'react-redux'
+import { store } from './redux/store'
 
 const Stack = createNativeStackNavigator()
 const BottomTabs = createBottomTabNavigator()
@@ -64,7 +66,7 @@ function ExpensesOverview() {
 
 export default function App() {
   return (
-    <>
+    <Provider store={store}>
       <StatusBar style="dark" />
       <NavigationContainer>
         <Stack.Navigator
@@ -80,13 +82,13 @@ export default function App() {
               animation: 'flip',
               presentation: 'modal',
               headerShown: true,
-              title: 'Add Expense'
+              title: 'Add Expense',
             }}
             component={ManageExpense}
           />
         </Stack.Navigator>
       </NavigationContainer>
-    </>
+    </Provider>
   )
 }
 

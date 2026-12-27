@@ -1,7 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons'
-import { COLORS } from '../../constants/colors'
+import { COLORS } from '../../../constants/colors'
 import { Pressable, StyleSheet } from 'react-native'
-import { PRESSED_OPACITY_EFFECT_FOR_IOS } from '../../constants/effects'
+import { PRESSED_OPACITY_EFFECT_FOR_IOS } from '../../../constants/effects'
 
 const IconButton = (props) => {
   const { name, size = 36, handlePress, color = COLORS.fireLight } = props

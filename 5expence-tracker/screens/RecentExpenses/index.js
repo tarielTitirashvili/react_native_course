@@ -4,9 +4,12 @@ import { StyleSheet, View } from 'react-native'
 import { DUMMY_EXPENSES } from '../../constants/dummyData'
 import ExpensesOutput from '../../components/expensesOutput'
 import { useNavigation } from '@react-navigation/native'
+import { expensesSelector } from '../../redux/expense/selectors'
+import { useSelector } from 'react-redux'
 
 const RecentExpenses = () => {
   const { navigate } = useNavigation()
+  const expenses = useSelector(expensesSelector)
   const handlePressExpense = (id) => {
     navigate('ManageExpense', {
       expenseId: id
@@ -20,7 +23,7 @@ const RecentExpenses = () => {
         style={styles.containerStyles}
       > */}
       <ExpensesOutput
-        expenses={DUMMY_EXPENSES}
+        expenses={expenses}
         handlePressExpense={handlePressExpense}
         expensesPeriod="Last 7 Days"
       />
