@@ -6,15 +6,27 @@ import ExpensesOutput from '../../components/expensesOutput'
 import { useNavigation } from '@react-navigation/native'
 import { expensesSelector } from '../../redux/expense/selectors'
 import { useSelector } from 'react-redux'
+import { useMemo } from 'react'
 
 const RecentExpenses = () => {
   const { navigate } = useNavigation()
   const expenses = useSelector(expensesSelector)
   const handlePressExpense = (id) => {
     navigate('ManageExpense', {
-      expenseId: id
+      expenseId: id,
     })
   }
+
+  const recentExpenses = useMemo(() => {
+    const twoWeekAgo = Date.now() - 14 * 24 * 60 * 60 * 1000
+
+    return expenses
+      .map((expense) => ({
+        ...expense,
+        date: new Date(expense.date),
+      }))
+      .filter((expense) => expense.date.getTime() >= twoWeekAgo)
+  }, [expenses])
 
   return (
     <View style={styles.containerStyles}>
@@ -23,9 +35,9 @@ const RecentExpenses = () => {
         style={styles.containerStyles}
       > */}
       <ExpensesOutput
-        expenses={expenses}
+        expenses={recentExpenses}
         handlePressExpense={handlePressExpense}
-        expensesPeriod="Last 7 Days"
+        expensesPeriod="Last 14 Days"
       />
       {/* </LinearGradient> */}
     </View>

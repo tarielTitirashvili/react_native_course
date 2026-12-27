@@ -25,5 +25,6 @@ export default ExpensesOutput
 const styles = StyleSheet.create({
   container: {
     justifyContent: 'center',
+    paddingBottom: 24
   },
 })
